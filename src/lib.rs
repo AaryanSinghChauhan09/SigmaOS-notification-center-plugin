@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS Notification Center Plugin for Omarchy & Mint Personas.
 //!
 //! Implements contracts: `notification-center-plugin`, `history-drawer`, `dnd-toggle`.
