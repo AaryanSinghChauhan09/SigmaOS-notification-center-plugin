@@ -5,7 +5,7 @@ stability = "beta"
 language = "rust"
 description = "Notification centre plugin (history, do-not-disturb)"
 contracts = ['notification-center-plugin', 'history-drawer', 'dnd-toggle']
-upstream_inspirations = ['https://github.com/omacom/omarchy-notification-center-plugin']
+upstream_inspirations = ['https://github.com/AaryanSinghChauhan09/sigmaos-notification-center-plugin']
 
 [contract]
 provides = ["notification-center-plugin", "history-drawer", "dnd-toggle"]
