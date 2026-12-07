@@ -127,7 +127,10 @@ impl NotificationCenter {
 
     /// Mark a notification as read.
     pub fn mark_read(&mut self, id: u64) -> Result<(), NotificationError> {
-        let item = self.notifications.iter_mut().find(|n| n.id == id)
+        let item = self
+            .notifications
+            .iter_mut()
+            .find(|n| n.id == id)
             .ok_or(NotificationError::NotFound(id))?;
         item.read = true;
         Ok(())
@@ -135,7 +138,10 @@ impl NotificationCenter {
 
     /// Dismiss / remove a single notification from history.
     pub fn dismiss(&mut self, id: u64) -> Result<(), NotificationError> {
-        let pos = self.notifications.iter().position(|n| n.id == id)
+        let pos = self
+            .notifications
+            .iter()
+            .position(|n| n.id == id)
             .ok_or(NotificationError::NotFound(id))?;
         self.notifications.remove(pos);
         Ok(())
@@ -195,16 +201,10 @@ pub trait Plugin {
 }
 
 /// Notification Center plugin implementation.
+#[derive(Default)]
 pub struct NotificationCenterPlugin {
+    /// The notification center this plugin drives.
     pub center: NotificationCenter,
-}
-
-impl Default for NotificationCenterPlugin {
-    fn default() -> Self {
-        Self {
-            center: NotificationCenter::default(),
-        }
-    }
 }
 
 impl Plugin for NotificationCenterPlugin {
@@ -215,8 +215,14 @@ impl Plugin for NotificationCenterPlugin {
     fn execute(&self) -> Result<String, PluginError> {
         let unread = self.center.unread_count();
         let total = self.center.len();
-        let dnd = if self.center.is_dnd_active() { "DND: ON" } else { "DND: OFF" };
-        Ok(format!("Notifications: {unread} unread / {total} total [{dnd}]"))
+        let dnd = if self.center.is_dnd_active() {
+            "DND: ON"
+        } else {
+            "DND: OFF"
+        };
+        Ok(format!(
+            "Notifications: {unread} unread / {total} total [{dnd}]"
+        ))
     }
 }
 
@@ -227,11 +233,15 @@ pub struct PluginRegistry {
 }
 
 impl PluginRegistry {
-    pub fn new() -> Self { Self::default() }
+    pub fn new() -> Self {
+        Self::default()
+    }
 
     pub fn register(&mut self, plugin: Box<dyn Plugin>) -> Result<(), PluginError> {
         let n = plugin.name();
-        if n.trim().is_empty() { return Err(PluginError::EmptyName); }
+        if n.trim().is_empty() {
+            return Err(PluginError::EmptyName);
+        }
         if self.plugins.iter().any(|p| p.name() == n) {
             return Err(PluginError::Duplicate(n.to_string()));
         }
@@ -240,7 +250,9 @@ impl PluginRegistry {
     }
 
     pub fn run(&self, name: &str) -> Result<String, PluginError> {
-        self.plugins.iter().find(|p| p.name() == name)
+        self.plugins
+            .iter()
+            .find(|p| p.name() == name)
             .ok_or_else(|| PluginError::NotFound(name.to_string()))?
             .execute()
     }
@@ -249,8 +261,12 @@ impl PluginRegistry {
         self.plugins.iter().map(|p| p.name()).collect()
     }
 
-    pub fn len(&self) -> usize { self.plugins.len() }
-    pub fn is_empty(&self) -> bool { self.plugins.is_empty() }
+    pub fn len(&self) -> usize {
+        self.plugins.len()
+    }
+    pub fn is_empty(&self) -> bool {
+        self.plugins.is_empty()
+    }
 }
 
 /// Backwards-compatible component handle.
@@ -261,7 +277,9 @@ pub struct Component {
 
 impl Component {
     pub fn new() -> Self {
-        Self { name: "SigmaOS Notification Center" }
+        Self {
+            name: "SigmaOS Notification Center",
+        }
     }
 
     pub fn name(&self) -> &'static str {
@@ -276,7 +294,9 @@ mod tests {
     #[test]
     fn test_notification_post_and_unread() {
         let mut center = NotificationCenter::new(10);
-        let (id1, shown1) = center.post("slack", "New message", "Hello", Urgency::Normal, 100).unwrap();
+        let (id1, shown1) = center
+            .post("slack", "New message", "Hello", Urgency::Normal, 100)
+            .unwrap();
         assert!(shown1);
         assert_eq!(center.unread_count(), 1);
 
@@ -291,11 +311,27 @@ mod tests {
         assert!(center.is_dnd_active());
 
         // Normal urgency is filed quietly without immediate popup
-        let (_, shown_normal) = center.post("mail", "Newsletter", "Discount inside", Urgency::Normal, 200).unwrap();
+        let (_, shown_normal) = center
+            .post(
+                "mail",
+                "Newsletter",
+                "Discount inside",
+                Urgency::Normal,
+                200,
+            )
+            .unwrap();
         assert!(!shown_normal);
 
         // Critical urgency bypasses DND mode
-        let (_, shown_crit) = center.post("power", "Battery 5%", "Plug in immediately", Urgency::Critical, 201).unwrap();
+        let (_, shown_crit) = center
+            .post(
+                "power",
+                "Battery 5%",
+                "Plug in immediately",
+                Urgency::Critical,
+                201,
+            )
+            .unwrap();
         assert!(shown_crit);
         assert_eq!(center.len(), 2);
     }
@@ -303,10 +339,18 @@ mod tests {
     #[test]
     fn test_max_history_limit() {
         let mut center = NotificationCenter::new(3);
-        center.post("app", "msg 1", "body", Urgency::Low, 1).unwrap();
-        center.post("app", "msg 2", "body", Urgency::Low, 2).unwrap();
-        center.post("app", "msg 3", "body", Urgency::Low, 3).unwrap();
-        center.post("app", "msg 4", "body", Urgency::Low, 4).unwrap();
+        center
+            .post("app", "msg 1", "body", Urgency::Low, 1)
+            .unwrap();
+        center
+            .post("app", "msg 2", "body", Urgency::Low, 2)
+            .unwrap();
+        center
+            .post("app", "msg 3", "body", Urgency::Low, 3)
+            .unwrap();
+        center
+            .post("app", "msg 4", "body", Urgency::Low, 4)
+            .unwrap();
 
         assert_eq!(center.len(), 3);
         assert_eq!(center.history()[0].summary, "msg 2");
@@ -315,7 +359,10 @@ mod tests {
     #[test]
     fn test_plugin_interface() {
         let mut plugin = NotificationCenterPlugin::default();
-        plugin.center.post("app", "Alert", "Text", Urgency::Normal, 10).unwrap();
+        plugin
+            .center
+            .post("app", "Alert", "Text", Urgency::Normal, 10)
+            .unwrap();
         assert_eq!(plugin.name(), "notification-center");
         let output = plugin.execute().unwrap();
         assert!(output.contains("1 unread"));

@@ -1,10 +1,20 @@
 // Integration test for SigmaOS-notification-center-plugin
-use sigmaos_notification_center_plugin::{NotificationCenter, NotificationCenterPlugin, Urgency, PluginRegistry, Component};
+use sigmaos_notification_center_plugin::{
+    Component, NotificationCenter, NotificationCenterPlugin, PluginRegistry, Urgency,
+};
 
 #[test]
 fn test_notification_center_full_lifecycle() {
     let mut center = NotificationCenter::new(50);
-    let (id, shown) = center.post("terminal", "Build succeeded", "Target x86_64 ready", Urgency::Normal, 1000).unwrap();
+    let (id, shown) = center
+        .post(
+            "terminal",
+            "Build succeeded",
+            "Target x86_64 ready",
+            Urgency::Normal,
+            1000,
+        )
+        .unwrap();
     assert!(shown);
     assert_eq!(center.unread_count(), 1);
 
