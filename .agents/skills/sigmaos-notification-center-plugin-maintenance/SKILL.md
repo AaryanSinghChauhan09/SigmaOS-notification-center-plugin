@@ -1,6 +1,6 @@
 ---
 name: sigmaos-notification-center-plugin-maintenance
-description: Maintain SigmaOS-notification-center-plugin (system): Notification centre plugin (history, do-not-disturb)
+description: "Maintain SigmaOS-notification-center-plugin (system): Notification centre plugin (history, do-not-disturb)"
 ---
 
 # SigmaOS-notification-center-plugin Maintenance & Parity Skill
