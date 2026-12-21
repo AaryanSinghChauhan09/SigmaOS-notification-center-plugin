@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-notification-center-plugin` code, tes
 | **Category** | Utilities |
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Tier 3 |
 | **Provides** | "notification-center-plugin", "history-drawer", "dnd-toggle" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** Implemented
+- **Test Evidence:** Compiles and passes AAA unit tests
+- **Next Milestone:** Hardware and runtime integration
+- **CI Workflows:** ci.yml
+- **Git State:** `main` @ 05922d6; uncommitted changes present
 
 ## 3. Rules & Guidelines
 
