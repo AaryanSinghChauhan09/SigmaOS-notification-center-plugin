@@ -4,7 +4,7 @@ Notification centre plugin (history, do-not-disturb)
 
 ## Component contract
 
-- **Provides:** notification-center-plugin, history-drawer, dnd-toggle
+- **Provides:** `notification-center-plugin`, `history-drawer`, `dnd-toggle`
 - **Maturity:** Implemented
 - **Language:** rust
 
