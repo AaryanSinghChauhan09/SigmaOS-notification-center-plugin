@@ -6,7 +6,7 @@ language = "rust"
 description = "Notification centre plugin (history, do-not-disturb)"
 license = "GPL-3.0-or-later"
 contracts = ['notification-center-plugin', 'history-drawer', 'dnd-toggle']
-upstream_inspirations = ['https://github.com/AaryanSinghChauhan09/sigmaos-notification-center-plugin']
+upstream = ["https://github.com/AaryanSinghChauhan09/sigmaos-notification-center-plugin"]
 
 [contract]
 provides = ["notification-center-plugin", "history-drawer", "dnd-toggle"]
